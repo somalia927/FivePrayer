@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FivePrayer</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #071c16;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 16px;
+}
+
+header {
+  text-align: center;
+  padding: 22px;
+}
+
+header h1 {
+  color: #d8b45a;
+  font-size: 32px;
+}
+
+header p {
+  color: #ccc;
+  margin-top: 8px;
+}
+
+.card {
+  background: #12392c;
+  padding: 18px;
+  border-radius: 15px;
+  margin-bottom: 17px;
+  border: 1px solid #315a45;
+}
+
+h2 {
+  color: #e5c46b;
+  margin-bottom: 15px;
+}
+
+select, button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+select {
+  background: #071c16;
+  color: white;
+  border: 1px solid #d8b45a;
+}
+
+button {
+  background: #d8b45a;
+  color: #071c16;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.prayer {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  margin-top: 9px;
+  background: #071c16;
+  border-radius: 10px;
+}
+
+.prayer span:first-child {
+  color: #e5c46b;
+}
+
+.status {
+  color: #e5c46b;
+  text-align: center;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.menu button {
+  background: #12392c;
+  color: white;
+  border: 1px solid #d8b45a;
+}
+
+#quranSection, #tasbihSection {
+  display: none;
+}
+
+.back {
+  background: #d8b45a !important;
+  color: #071c16 !important;
+}
+
+.arabic-title {
+  text-align: center;
+  color: #e5c46b;
+  font-size: 27px;
+  padding: 20px;
+  direction: rtl;
+}
+
+.ayah {
+  background: #071c16;
+  border: 1px solid #d8b45a;
+  padding: 22px;
+  border-radius: 13px;
+  margin-bottom: 15px;
+  line-height: 2.5;
+  text-align: right;
+  font-size: 24px;
+  direction: rtl;
+}
+
+.ayah-number {
+  text-align: center;
+  color: #e5c46b;
+  font-size: 19px;
+  margin-top: 15px;
+  border-top: 1px solid #315a45;
+  padding-top: 10px;
+}
+
+footer {
+  text-align: center;
+  color: #d8b45a;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌙 FivePrayer</h1>
+  <p>Ku xirnow salaadahaaga</p>
+  <p>🇸🇴 Soomaaliya</p>
+</header>
+
+<!-- HOME -->
+
+<section id="home">
+
+<div class="card">
+  <h2>📍 Dooro Magaalada</h2>
+
+  <select id="city">
+    <option value="Mogadishu">Muqdisho</option>
+    <option value="Hargeisa">Hargeysa</option>
+    <option value="Bosaso">Boosaaso</option>
+    <option value="Garowe">Garoowe</option>
+    <option value="Kismayo">Kismaayo</option>
+    <option value="Baidoa">Baydhabo</option>
+    <option value="Beledweyne">Beledweyne</option>
+    <option value="Jowhar">Jowhar</option>
+    <option value="Burao">Burco</option>
+    <option value="Berbera">Berbera</option>
+  </select>
+
+  <button onclick="getPrayerTimes()">
+    Soo hel Waqtiyada
+  </button>
+
+  <p id="prayerStatus" class="status">
+    Waqtiyada salaadda
+  </p>
+</div>
+
+<div class="card">
+  <h2>🕌 Waqtiyada Salaadda</h2>
+  <p id="date"></p>
+
+  <div class="prayer"><span>Subax</span><span id="fajr">--:--</span></div>
+  <div class="prayer"><span>Qorrax soo bax</span><span id="sunrise">--:--</span></div>
+  <div class="prayer"><span>Duhur</span><span id="dhuhr">--:--</span></div>
+  <div class="prayer"><span>Casar</span><span id="asr">--:--</span></div>
+  <div class="prayer"><span>Maqrib</span><span id="maghrib">--:--</span></div>
+  <div class="prayer"><span>Cishaa</span><span id="isha">--:--</span></div>
+</div>
+
+<div class="card">
+  <h2>Qaybaha App-ka</h2>
+
+  <div class="menu">
+    <button onclick="openQuran()">📖 Qur'aanka</button>
+    <button onclick="openTasbih()">📿 Tasbiix</button>
+  </div>
+</div>
+
+</section>
+
+<!-- QUR'AANKA -->
+
+<section id="quranSection">
+
+<div class="card">
+
+  <button class="back" onclick="goHome()">
+    ⬅ Dib u noqo
+  </button>
+
+  <h2 style="margin-top:20px">
+    📖 Qur'aanka Kariimka
+  </h2>
+
+  <p class="status" id="quranStatus">
+    Suuradaha waa la soo rarayaa...
+  </p>
+
+  <select id="surahSelect" onchange="loadSurah()">
+    <option value="">Dooro Suurad</option>
+  </select>
+
+  <div id="surahTitle" class="arabic-title"></div>
+
+  <div id="ayahList"></div>
+
+</div>
+</section>
+
+<!-- TASBIIX -->
+
+<section id="tasbihSection">
+
+<div class="card">
+
+  <button class="back" onclick="goHome()">
+    ⬅ Dib u noqo
+  </button>
+
+  <h2 style="margin-top:20px">📿 Tasbiix</h2>
+
+  <div class="arabic-title" id="dhikr">
+    سُبْحَانَ اللَّهِ
+  </div>
+
+  <h1 id="count"
+  style="text-align:center;color:#e5c46b;font-size:55px">
+    0
+  </h1>
+
+  <button onclick="addCount()">Tiri +</button>
+
+  <button onclick="resetCount()"
+  style="background:#315a45;color:white">
+    Dib u bilow
+  </button>
+
+  <button onclick="nextDhikr()">
+    Dhikr-ka xiga
+  </button>
+
+</div>
+</section>
+
+<footer>
+  FivePrayer © 2026
+</footer>
+
+<script>
+
+// WAQTIYADA SALAADDA
+
+async function getPrayerTimes() {
+
+  const city = document.getElementById("city").value;
+  const status = document.getElementById("prayerStatus");
+
+  status.textContent = "Waqtiyada waa la soo raadinayaa...";
+
+  try {
+
+    const url =
+    `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Somalia&method=3`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error();
+
+    const result = await response.json();
+
+    if (result.code !== 200) throw new Error();
+
+    const t = result.data.timings;
+
+    document.getElementById("fajr").textContent = t.Fajr;
+    document.getElementById("sunrise").textContent = t.Sunrise;
+    document.getElementById("dhuhr").textContent = t.Dhuhr;
+    document.getElementById("asr").textContent = t.Asr;
+    document.getElementById("maghrib").textContent = t.Maghrib;
+    document.getElementById("isha").textContent = t.Isha;
+
+    document.getElementById("date").textContent =
+    result.data.date.readable;
+
+    status.textContent = "Waqtiyada waa la helay 🇸🇴";
+
+    localStorage.setItem("fivePrayerCity", city);
+
+  } catch (error) {
+
+    status.textContent =
+    "Internet-ka hubi oo mar kale isku day.";
+
+  }
+}
+
+// FUR QUR'AANKA
+
+function openQuran() {
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("tasbihSection").style.display = "none";
+  document.getElementById("quranSection").style.display = "block";
+
+  const select = document.getElementById("surahSelect");
+
+  if (select.options.length === 1) {
+    getSurahs();
+  }
+}
+
+// SOO QAAD 114-KA SUURADOOD
+
+async function getSurahs() {
+
+  const status = document.getElementById("quranStatus");
+  const select = document.getElementById("surahSelect");
+
+  status.textContent = "Suuradaha waa la soo rarayaa...";
+
+  try {
+
+    const response = await fetch(
+      "https://api.alquran.cloud/v1/surah"
+    );
+
+    if (!response.ok) throw new Error();
+
+    const result = await response.json();
+
+    if (result.code !== 200) throw new Error();
+
+    result.data.forEach(surah => {
+
+      const option = document.createElement("option");
+
+      option.value = surah.number;
+
+      option.textContent =
+      surah.number + ". " +
+      surah.name + " — " +
+      surah.englishName;
+
+      select.appendChild(option);
+
+    });
+
+    status.textContent = "114-ka suuradood waa diyaar.";
+
+  } catch (error) {
+
+    status.textContent =
+    "Suuradaha lama helin. Internet-ka hubi.";
+
+  }
+}
+
+// AKHRINTA AAYADAHA
+
+async function loadSurah() {
+
+  const number = document.getElementById("surahSelect").value;
+
+  const list = document.getElementById("ayahList");
+  const title = document.getElementById("surahTitle");
+  const status = document.getElementById("quranStatus");
+
+  if (!number) return;
+
+  list.innerHTML = "";
+  title.textContent = "";
+  status.textContent = "Suuradda waa la soo rarayaa...";
+
+  try {
+
+    const response = await fetch(
+      `https://api.alquran.cloud/v1/surah/${number}/quran-uthmani`
+    );
+
+    if (!response.ok) throw new Error();
+
+    const result = await response.json();
+
+    if (result.code !== 200) throw new Error();
+
+    const surah = result.data;
+
+    title.textContent = surah.name;
+
+    surah.ayahs.forEach(ayah => {
+
+      const box = document.createElement("div");
+      box.className = "ayah";
+
+      const text = document.createElement("div");
+      text.textContent = ayah.text;
+
+      const numberText = document.createElement("div");
+      numberText.className = "ayah-number";
+
+      numberText.textContent =
+      "۞ " + ayah.numberInSurah + " ۞";
+
+      box.appendChild(text);
+      box.appendChild(numberText);
+
+      list.appendChild(box);
+
+    });
+
+    status.textContent =
+    surah.englishName + " — " +
+    surah.numberOfAyahs + " Aayadood";
+
+  } catch (error) {
+
+    status.textContent =
+    "Suuradda lama soo helin. Mar kale isku day.";
+
+  }
+}
+
+// TASBIIX
+
+let count = 0;
+let dhikrIndex = 0;
+
+const dhikrList = [
+  "سُبْحَانَ اللَّهِ",
+  "الْحَمْدُ لِلَّهِ",
+  "اللَّهُ أَكْبَرُ",
+  "أَسْتَغْفِرُ اللَّهَ"
+];
+
+function openTasbih() {
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("quranSection").style.display = "none";
+  document.getElementById("tasbihSection").style.display = "block";
+
+}
+
+function addCount() {
+
+  count++;
+
+  document.getElementById("count").textContent = count;
+
+}
+
+function resetCount() {
+
+  count = 0;
+
+  document.getElementById("count").textContent = count;
+
+}
+
+function nextDhikr() {
+
+  dhikrIndex = (dhikrIndex + 1) % dhikrList.length;
+
+  document.getElementById("dhikr").textContent =
+  dhikrList[dhikrIndex];
+
+  resetCount();
+
+}
+
+// DIB U NOQO
+
+function goHome() {
+
+  document.getElementById("home").style.display = "block";
+  document.getElementById("quranSection").style.display = "none";
+  document.getElementById("tasbihSection").style.display = "none";
+
+}
+
+// BILOW
+
+const savedCity = localStorage.getItem("fivePrayerCity");
+
+if (savedCity) {
+  document.getElementById("city").value = savedCity;
+}
+
+getPrayerTimes();
+
+</script>
+
+</body>
+</html
